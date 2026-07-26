@@ -116,6 +116,15 @@ function ApartmentIcon() {
   );
 }
 
+function PinIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+}
+
 function ArrowRightIcon({ size = 14 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -148,6 +157,7 @@ export default function HomePageClient() {
       bg: CARS_BG,
       to: '/car-rent',
       Icon: CarIcon,
+      cities: t.raw('home.services.cars.cities'),
       items: [
         { labelKey: 'nav.dropdown.carRent',          to: '/car-rent' },
         { labelKey: 'nav.dropdown.carRentWithDriver', to: '/car-rent-with-driver' },
@@ -159,6 +169,7 @@ export default function HomePageClient() {
       bg: SEC_BG,
       to: '/security',
       Icon: ShieldIcon,
+      cities: t.raw('home.services.security.cities'),
       items: [
         { labelKey: 'nav.dropdown.escort',           to: '/security' },
         { labelKey: 'nav.dropdown.personalSecurity', to: '/security' },
@@ -169,6 +180,7 @@ export default function HomePageClient() {
       bg: APTS_BG,
       to: '/apartments',
       Icon: ApartmentIcon,
+      cities: t.raw('home.services.apartments.cities'),
       items: [
         { labelKey: 'nav.dropdown.apartments', to: '/apartments' },
       ],
@@ -181,7 +193,7 @@ export default function HomePageClient() {
 
       {/* ── HERO ── */}
       <section className="relative min-h-screen flex flex-col justify-end overflow-hidden">
-        <Image src={HERO_BG} alt="" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: 'center 25%' }} />
+        <Image src={HERO_BG} alt="" fill priority fetchPriority="high" sizes="100vw" className="object-cover" style={{ objectPosition: 'center 25%' }} />
         <div className="hero-grad-1 absolute inset-0" />
         <div className="hero-grad-2 absolute inset-0" />
         <div
@@ -229,6 +241,21 @@ export default function HomePageClient() {
             >
               {t('home.hero.contactUs')}
             </a>
+          </div>
+
+          <div className="ha5 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="inline-flex items-center gap-[6px] text-white/45 text-[0.78rem] font-semibold">
+              <PinIcon />
+              {t('home.hero.citiesLabel')}
+            </span>
+            {t.raw('home.services.cars.cities').map((city) => (
+              <span
+                key={city}
+                className="text-[0.78rem] font-semibold text-amber/90"
+              >
+                {city}
+              </span>
+            ))}
           </div>
 
         </div>
@@ -292,6 +319,19 @@ function ServiceCard({ svc, t }) {
         <p className="text-muted text-[0.87rem] leading-[1.65] m-0 mb-5 flex-1">
           {t(`home.services.${svc.key}.description`)}
         </p>
+
+        {Array.isArray(svc.cities) && svc.cities.length > 0 && (
+          <div className="flex flex-wrap gap-[6px] mb-5">
+            {svc.cities.map((city) => (
+              <span
+                key={city}
+                className="text-[0.72rem] font-semibold text-amber bg-amber/10 border border-amber/25 rounded-full px-[10px] py-[3px]"
+              >
+                {city}
+              </span>
+            ))}
+          </div>
+        )}
 
         <div className="relative z-[2] flex flex-col gap-2">
           {svc.items.map((item, i) => (

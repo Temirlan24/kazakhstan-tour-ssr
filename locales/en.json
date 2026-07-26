@@ -991,14 +991,15 @@
     "hero": {
       "sectionLabel": "Crown Services",
       "title": "Your Premier",
-      "titleAccent": "Travel & Security",
+      "titleAccent": "Tours & Car Rental",
       "titleSub": "Partner in Kazakhstan",
-      "description": "Private tours, premium car services, and professional security — all from one trusted local team based in Almaty.",
+      "description": "Tours across Kazakhstan and Kyrgyzstan, car rental in Almaty, Astana, Shymkent and Aktau. Plus transfers, security and apartments — all from one team.",
       "exploreTours": "Explore Tours",
       "contactUs": "Contact Us",
       "stat1": "Available Tours",
       "stat2": "Google Rating",
-      "stat3": "WhatsApp Reply"
+      "stat3": "WhatsApp Reply",
+      "citiesLabel": "Serving:"
     },
     "services": {
       "sectionLabel": "What We Offer",
@@ -1010,15 +1011,33 @@
       },
       "cars": {
         "title": "Car Services",
-        "description": "Self-drive rentals, chauffeur hire, and airport transfers — clean, reliable vehicles for city rides and mountain expeditions."
+        "description": "Car rental in Almaty, Astana, Shymkent and Aktau — self-drive, with a driver, or with transfer. Clean, reliable vehicles in 4 cities across Kazakhstan.",
+        "cities": [
+          "Almaty",
+          "Astana",
+          "Shymkent",
+          "Aktau"
+        ]
       },
       "security": {
         "title": "Security",
-        "description": "Professional security services for individuals and groups. Discreet, reliable, and always prepared for any situation."
+        "description": "Professional security services for individuals and groups. Discreet, reliable, and always prepared for any situation.",
+        "cities": [
+          "Almaty",
+          "Astana",
+          "Shymkent",
+          "Aktau"
+        ]
       },
       "apartments": {
         "title": "Apartments",
-        "description": "Comfortable furnished apartments in central Almaty. Perfect for short stays, business trips, and extended visits — with all the amenities of home."
+        "description": "Comfortable furnished apartments in central Almaty. Perfect for short stays, business trips, and extended visits — with all the amenities of home.",
+        "cities": [
+          "Almaty",
+          "Astana",
+          "Shymkent",
+          "Aktau"
+        ]
       }
     }
   },
@@ -1212,8 +1231,8 @@
       "home": "Home"
     },
     "home": {
-      "title": "Crown Services — Transfers, Tours, Car Rental & Apartments",
-      "description": "Premium travel & transport services in Kazakhstan: VIP airport transfers, car rental, private tours, security and apartments in Almaty. Book via WhatsApp.",
+      "title": "Crown Services — Tours & Car Rental in Kazakhstan",
+      "description": "Tours across Kazakhstan and Kyrgyzstan, car rental in Almaty, Astana, Shymkent and Aktau. Plus transfers, security and apartments. Book via WhatsApp.",
       "keywords": [
         "Crown Services",
         "Kazakhstan tours",
@@ -1222,7 +1241,10 @@
         "Almaty transfer",
         "security Kazakhstan",
         "Almaty apartments",
-        "Kyrgyzstan tours"
+        "Kyrgyzstan tours",
+        "car rental Astana",
+        "car rental Shymkent",
+        "car rental Aktau"
       ]
     },
     "kazakhstan": {
@@ -1461,5 +1483,8 @@
       "faqLabel": "FAQ",
       "faqTitle": "Common Questions"
     }
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content"
   }
 }

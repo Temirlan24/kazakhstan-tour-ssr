@@ -100,6 +100,7 @@ export default async function RootLayout({ children, params }) {
 
   const messages = await getMessages();
   const t = await getTranslations({ locale, namespace: 'seo.business' });
+  const tA11y = await getTranslations({ locale, namespace: 'a11y' });
 
   const localBusinessSchema = {
     '@context': 'https://schema.org',
@@ -161,6 +162,12 @@ export default async function RootLayout({ children, params }) {
       </head>
       <body>
         <NextIntlClientProvider messages={messages}>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-amber focus:text-dark focus:font-bold focus:px-4 focus:py-2 focus:rounded-full"
+          >
+            {tA11y('skipToContent')}
+          </a>
           <ScrollToTopHandler />
           <Header />
           <main id="main-content">{children}</main>
