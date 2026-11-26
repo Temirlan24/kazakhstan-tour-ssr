@@ -9,7 +9,7 @@ import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import ScrollToTopHandler from '@/components/ScrollToTopHandler';
 import JsonLd from '@/components/JsonLd';
-import { SITE_URL, PHONE } from '@/lib/config';
+import { SITE_URL, PHONE, WHATSAPP_URL } from '@/lib/config';
 import { Analytics } from '@vercel/analytics/next';
 import { routing, LOCALE_TO_LANG, LOCALE_TO_OG } from '@/i18n/routing';
 
@@ -128,7 +128,7 @@ export default async function RootLayout({ children, params }) {
       contactType: 'customer service',
       availableLanguage: ['Russian', 'Kazakh', 'English'],
     },
-    sameAs: ['https://wa.me/77072293635'],
+    sameAs: [WHATSAPP_URL],
     // Mirrors the "5.0 · 60+ reviews on Google" rating shown in the Reviews section (components/Reviews.jsx).
     aggregateRating: {
       '@type': 'AggregateRating',
